@@ -1,0 +1,20 @@
+name: fuex_cli
+description: A CLI tool for Fuex framework (Route & Model Generation, Watcher, Dev Server).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.3.4 <4.0.0'
+
+dependencies:
+  args: ^2.5.0
+  path: ^1.9.0
+  watcher: ^1.1.0
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.24.9
+
+# Defines the executables that can be run via `dart run fuex_cli` or global installation
+executables:
+  fuex: fuex_cli

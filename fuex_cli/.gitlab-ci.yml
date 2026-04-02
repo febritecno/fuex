@@ -1,0 +1,33 @@
+stages:
+  - build
+  - deploy
+
+build_apk:
+  stage: build
+  image: mobiledevops/flutter-sdk-image:latest
+  script:
+    - flutter pub get
+    - flutter build apk --release
+  artifacts:
+    paths:
+      - build/app/outputs/flutter-apk/app-release.apk
+
+upload_drive:
+  stage: deploy
+  image: python:3.10
+  script:
+    - pip install git+https://github.com/nurdtechie98/drive-cli.git
+    - echo "\$GOOGLE_DRIVE_CREDENTIALS" > credentials.json
+    - drive push build/app/outputs/flutter-apk/app-release.apk
+  only:
+    - main
+
+fastlane_deploy:
+  stage: deploy
+  image: mobiledevops/fastlane-android:latest
+  script:
+    - cd android
+    - bundle install
+    - bundle exec fastlane deploy
+  only:
+    - main

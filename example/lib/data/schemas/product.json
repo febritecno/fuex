@@ -1,0 +1,28 @@
+{
+  "name": "ProductModel",
+  "fields": {
+    "id": {
+      "type": "String",
+      "required": true
+    },
+    "title": {
+      "type": "String",
+      "required": true,
+      "rules": {
+        "minLength": 3
+      }
+    },
+    "price": {
+      "type": "double",
+      "required": true,
+      "rules": {
+        "isNumeric": true,
+        "min": 0
+      }
+    },
+    "discount": {
+      "type": "double",
+      "required": false
+    }
+  }
+}
