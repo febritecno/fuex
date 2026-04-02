@@ -1,6 +1,6 @@
 name: fuex
 description: "A Flutter meta-framework inspired by Next.js routing, React hooks, and GetX DI. Features folder-based routing, granular reactive state, context-less navigation, useQuery/useMutation, Super Schema validation, and auto garbage collection."
-version: 0.1.0
+version: 0.2.0
 homepage: https://github.com/febritecno/fuex
 repository: https://github.com/febritecno/fuex
 issue_tracker: https://github.com/febritecno/fuex/issues
