@@ -17,36 +17,40 @@ class SchemaCommand extends Command<void> {
     }
 
     final fileName = argResults!.rest.first;
+    final className = _toPascalCase(fileName);
     
     final targetDir = Directory(p.join(Directory.current.path, 'lib', 'data', 'schemas'));
     if (!targetDir.existsSync()) {
       targetDir.createSync(recursive: true);
     }
 
-    final file = File(p.join(targetDir.path, '\$fileName.json'));
+    final file = File(p.join(targetDir.path, '$fileName.json'));
     if (file.existsSync()) {
-      stdout.writeln('Error: \$fileName.json already exists.');
+      stdout.writeln('Error: $fileName.json already exists.');
       exit(1);
     }
 
     file.writeAsStringSync('''{
-  "id": "String?",
-  "name": "String",
-  "email": "String",
-  "isActive": "bool?",
-  "rules": {
-    "email": {
-      "isEmail": true,
-      "isRequired": true
-    },
-    "name": {
-      "minLength": 3
-    }
+  "name": "$className",
+  "fields": {
+    "id": {"type": "String", "required": false},
+    "name": {"type": "String", "required": true, "rules": {"minLength": 3}},
+    "email": {"type": "String", "required": true, "rules": {"isEmail": true}},
+    "isActive": {"type": "bool", "required": false}
   }
 }
 ''');
 
-    stdout.writeln('✅ Schema scaffold "\$fileName.json" generated at lib/data/schemas/\$fileName.json');
+    stdout.writeln('✅ Schema scaffold "$fileName.json" generated at lib/data/schemas/$fileName.json');
     stdout.writeln('💡 Run `fuex generate` (or let `fuex watch` run) to compile this JSON into a Dart model!');
+  }
+
+  String _toPascalCase(String text) {
+    if (text.isEmpty) return text;
+    final parts = text.replaceAll(RegExp(r'[^a-zA-Z0-9]'), ' ').split(' ');
+    return parts
+        .where((p) => p.isNotEmpty)
+        .map((p) => p[0].toUpperCase() + p.substring(1).toLowerCase())
+        .join('');
   }
 }

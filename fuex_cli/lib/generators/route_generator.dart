@@ -50,11 +50,10 @@ class RouteGenerator {
 
         // Route Groups mapping like (auth) => ignored in path mapping
         String nextPath = currentPath;
-        bool isProtected = currentPath.contains('(protected)'); // Example inference
         
         if (dirName.startsWith('(') && dirName.endsWith(')')) {
            // It's a group, don't append to URL path
-           isProtected = dirName == '(protected)';
+           // Protection is inferred later from the file path.
         } else {
            // Handle path params like [id]
            String segment = dirName;

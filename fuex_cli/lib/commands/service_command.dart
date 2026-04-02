@@ -18,7 +18,7 @@ class ServiceCommand extends Command<void> {
 
     final rawName = argResults!.rest.first;
     
-    final fileName = rawName.endsWith('_service') ? rawName : '\${rawName}_service';
+    final fileName = rawName.endsWith('_service') ? rawName : '${rawName}_service';
     final className = _toPascalCase(fileName);
 
     final targetDir = Directory(p.join(Directory.current.path, 'lib', 'core', 'services'));
@@ -26,9 +26,9 @@ class ServiceCommand extends Command<void> {
       targetDir.createSync(recursive: true);
     }
 
-    final file = File(p.join(targetDir.path, '\$fileName.dart'));
+    final file = File(p.join(targetDir.path, '$fileName.dart'));
     if (file.existsSync()) {
-      stdout.writeln('Error: \$fileName.dart already exists.');
+      stdout.writeln('Error: $fileName.dart already exists.');
       exit(1);
     }
 
@@ -47,7 +47,7 @@ class \$className implements FuexDisposable {
 }
 ''');
 
-    stdout.writeln('✅ Service scaffold "\$className" generated at lib/core/services/\$fileName.dart');
+    stdout.writeln('✅ Service scaffold "$className" generated at lib/core/services/$fileName.dart');
   }
 
   String _toPascalCase(String text) {

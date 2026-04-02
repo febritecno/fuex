@@ -1,0 +1,6 @@
+# Build / tooling
+.dart_tool/
+
+# Accidental binaries
+fuex
+

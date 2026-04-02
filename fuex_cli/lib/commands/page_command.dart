@@ -36,7 +36,7 @@ class PageCommand extends Command<void> {
     if (!controllerFile.existsSync()) {
       controllerFile.writeAsStringSync('''import 'package:fuex/fuex.dart';
 
-class \${className}Controller implements FuexDisposable {
+class ${className}Controller implements FuexDisposable {
 
   @override
   void onDispose() {
@@ -53,10 +53,10 @@ class \${className}Controller implements FuexDisposable {
       bindingFile.writeAsStringSync('''import 'package:fuex/fuex.dart';
 import 'controller.dart';
 
-class \${className}Binding implements FuexBinding {
+class ${className}Binding implements FuexBinding {
   @override
   void dependencies() {
-    Fuex.put(\${className}Controller());
+    Fuex.put(${className}Controller());
   }
 }
 ''');
@@ -75,7 +75,7 @@ class Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Fuex.find<\${className}Controller>();
+    final controller = Fuex.find<${className}Controller>();
 
     return Scaffold(
       appBar: AppBar(title: const Text('\$className')),

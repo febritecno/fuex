@@ -17,15 +17,15 @@ class RepositoryCommand extends Command<void> {
     }
 
     final rawName = argResults!.rest.first;
-    final fileName = rawName.endsWith('_repository') ? rawName : '\${rawName}_repository';
+    final fileName = rawName.endsWith('_repository') ? rawName : '${rawName}_repository';
     final className = _toPascalCase(fileName);
 
     final targetDir = Directory(p.join(Directory.current.path, 'lib', 'data', 'repositories'));
     if (!targetDir.existsSync()) targetDir.createSync(recursive: true);
 
-    final file = File(p.join(targetDir.path, '\$fileName.dart'));
+    final file = File(p.join(targetDir.path, '$fileName.dart'));
     if (file.existsSync()) {
-      stdout.writeln('Error: \$fileName.dart already exists.');
+      stdout.writeln('Error: $fileName.dart already exists.');
       exit(1);
     }
 
@@ -41,7 +41,7 @@ class \$className {
 }
 ''');
 
-    stdout.writeln('✅ Repository scaffold "\$className" generated at lib/data/repositories/\$fileName.dart');
+    stdout.writeln('✅ Repository scaffold "$className" generated at lib/data/repositories/$fileName.dart');
   }
 
   String _toPascalCase(String text) {

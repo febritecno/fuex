@@ -1,7 +1,9 @@
 name: fuex_cli
 description: A CLI tool for Fuex framework (Route & Model Generation, Watcher, Dev Server).
 version: 0.1.0
-publish_to: none
+homepage: https://github.com/febritecno/fuex
+repository: https://github.com/febritecno/fuex
+issue_tracker: https://github.com/febritecno/fuex/issues
 
 environment:
   sdk: '>=3.3.4 <4.0.0'
