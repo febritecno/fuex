@@ -15,3 +15,7 @@
 * **FuexApp**: Root widget replacing MaterialApp with built-in routing and theme support.
 * **FuexBuilder / FuexMultiBuilder**: Granular reactive widget builders.
 * **FuexLayout**: Persistent layout shell (BottomNav/Sidebar) across navigations.
+
+## 0.2.0
+
+* Fix linter & latest flutter
