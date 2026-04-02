@@ -34,7 +34,7 @@ class ServiceCommand extends Command<void> {
 
     file.writeAsStringSync('''import 'package:fuex/fuex.dart';
 
-class \$className implements FuexDisposable {
+class $className implements FuexDisposable {
   
   void init() {
     // Initialization logic

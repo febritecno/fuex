@@ -78,9 +78,9 @@ class Page extends StatelessWidget {
     final controller = Fuex.find<\${className}Controller>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('\$className')),
+      appBar: AppBar(title: const Text('$className')),
       body: const Center(
-        child: Text('\$className Works!'),
+        child: Text('$className Works!'),
       ),
     );
   }

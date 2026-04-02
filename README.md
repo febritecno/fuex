@@ -29,6 +29,33 @@ dependencies:
 import 'package:fuex/fuex.dart';
 ```
 
+### Install Fuex CLI
+
+Global install (from this repo):
+
+```bash
+dart pub global activate -s path fuex_cli
+```
+
+Verify:
+
+```bash
+fuex --help
+```
+
+If `fuex` is not found, add Dart pub-cache binaries to your `PATH`:
+
+```bash
+export PATH="$PATH:$HOME/.pub-cache/bin"
+```
+
+Generate new project:
+
+```bash
+[1] flutter create .
+[2] fuex init --force
+```
+
 ---
 
 ## Quick Start

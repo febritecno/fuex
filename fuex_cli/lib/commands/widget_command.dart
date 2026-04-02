@@ -32,13 +32,13 @@ class WidgetCommand extends Command<void> {
 
     file.writeAsStringSync('''import 'package:flutter/material.dart';
 
-class \$className extends StatelessWidget {
-  const \$className({super.key});
+class $className extends StatelessWidget {
+  const $className({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: const Text('\$className'),
+      child: const Text('$className'),
     );
   }
 }

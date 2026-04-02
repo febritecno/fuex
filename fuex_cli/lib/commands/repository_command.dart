@@ -31,7 +31,7 @@ class RepositoryCommand extends Command<void> {
 
     file.writeAsStringSync('''import 'package:fuex/fuex.dart';
 
-class \$className {
+class $className {
   final _api = Fuex.find<FuexNetwork>();
 
   // Future<dynamic> fetchSomething() async {
