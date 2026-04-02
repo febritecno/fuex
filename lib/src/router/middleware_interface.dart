@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 /// Called before a route is rendered.
 ///
 /// Return `true` to allow navigation, `false` to deny it.
-/// Optionally call [redirect] to navigate to another route instead.
+/// Optionally call the `redirect` callback to navigate to another route instead.
 abstract class FuexMiddleware {
   const FuexMiddleware();
 

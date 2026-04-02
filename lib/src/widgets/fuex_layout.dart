@@ -3,10 +3,12 @@ library fuex.widgets.fuex_layout;
 
 import 'package:flutter/material.dart';
 
+import '../router/route_node.dart';
+
 /// A persistent layout widget that wraps a page with a shell UI
 /// (e.g. BottomNavigationBar, Drawer, Sidebar) that persists across route changes.
 ///
-/// Pass an instance of [FuexLayout.wrap] as the [layout] property of a [FuexRouteEntry].
+/// Pass [FuexLayout.wrap] as the `layout` argument of a [FuexRouteEntry].
 ///
 /// ```dart
 /// FuexRouteEntry(

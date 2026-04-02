@@ -1,6 +1,6 @@
 /// Fuex QueryState models
 ///
-/// Immutable state containers for [useQuery] and [useMutation].
+/// Immutable state containers for async `useQuery` / `useMutation` flows.
 library fuex.models.query_state;
 
 // ─────────────────────────────────────────────

@@ -13,21 +13,22 @@ analyzer:
 
 linter:
   rules:
-    - always_declare_return_types
-    - avoid_empty_else
-    - avoid_redundant_argument_values
-    - avoid_returning_null_for_void
-    - avoid_unnecessary_containers
-    - avoid_unused_constructor_parameters
-    - cancel_subscriptions
-    - close_sinks
-    - comment_references
-    - no_duplicate_case_values
-    - prefer_const_constructors
-    - prefer_const_declarations
-    - prefer_final_locals
-    - prefer_single_quotes
-    - sort_child_properties_last
-    - unnecessary_const
-    - unnecessary_new
-    - use_key_in_widget_constructors
+    camel_case_types: false
+    always_declare_return_types: true
+    avoid_empty_else: true
+    avoid_redundant_argument_values: true
+    avoid_returning_null_for_void: true
+    avoid_unnecessary_containers: true
+    avoid_unused_constructor_parameters: true
+    cancel_subscriptions: true
+    close_sinks: true
+    comment_references: true
+    no_duplicate_case_values: true
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_locals: true
+    prefer_single_quotes: true
+    sort_child_properties_last: true
+    unnecessary_const: true
+    unnecessary_new: true
+    use_key_in_widget_constructors: true

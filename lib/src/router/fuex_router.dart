@@ -132,21 +132,19 @@ class FuexRouterDelegate extends RouterDelegate<String>
       key: navigatorKey,
       pages: _stack.isEmpty
           ? [
-              const MaterialPage(
+              const MaterialPage<void>(
                 child: Scaffold(
                   body: Center(child: CircularProgressIndicator()),
                 ),
               )
             ]
-          : List.unmodifiable(_stack),
-      onPopPage: (route, result) {
-        if (!route.didPop(result)) return false;
-        if (_stack.isNotEmpty) {
-          final removed = _stack.removeLast();
-          FuexDI.clearActiveRouteScope(removed.routeId);
+          : List<Page<void>>.unmodifiable(_stack),
+      onDidRemovePage: (Page<Object?> page) {
+        if (page is! _FuexPage) return;
+        if (_stack.remove(page)) {
+          FuexDI.clearActiveRouteScope(page.routeId);
           notifyListeners();
         }
-        return true;
       },
     );
   }
@@ -180,10 +178,10 @@ class FuexRouteInformationParser extends RouteInformationParser<String> {
 // _FuexPage — MaterialPage wrapper
 // ─────────────────────────────────────────────
 
-class _FuexPage extends MaterialPage {
+class _FuexPage extends MaterialPage<void> {
   final String routeId;
-  _FuexPage({required Widget child, required String name, required this.routeId})
-      : super(child: child, name: name, key: ValueKey(routeId));
+  _FuexPage({required super.child, required String name, required this.routeId})
+      : super(name: name, key: ValueKey(routeId));
 }
 
 // ─────────────────────────────────────────────

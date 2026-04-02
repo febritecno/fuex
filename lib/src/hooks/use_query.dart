@@ -31,7 +31,7 @@ typedef QueryBuilder<T> = Widget Function(
 
 /// A widget that fetches async data and provides reactive [QueryState].
 ///
-/// Results are cached by [queryKey]. Call [refetch] to refresh.
+/// Results are cached by [queryKey]. Call the `refetch` callback to refresh.
 ///
 /// ```dart
 /// useQuery<List<Product>>(

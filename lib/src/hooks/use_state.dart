@@ -11,7 +11,7 @@ import '../core/rx.dart';
 // FuexState — the returned handle
 // ─────────────────────────────────────────────
 
-/// The result of calling [useState]. Provides [value] and [setValue].
+/// The state handle returned by the [useState] widget.
 class FuexState<T> {
   FuexState._(this._rx);
 
@@ -41,7 +41,7 @@ typedef FuexStateBuilder<T> = Widget Function(
 
 /// A widget that provides granular reactive state via [useState].
 ///
-/// Only the subtree returned by [builder] is rebuilt when [state] changes.
+/// Only the subtree returned by the builder is rebuilt when the state changes.
 ///
 /// ```dart
 /// useState<int>(

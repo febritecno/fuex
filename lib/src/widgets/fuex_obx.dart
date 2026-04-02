@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Central tracking mechanism for the [Fuex] reactive widget.
+/// Central tracking mechanism for the [Obx] reactive widget.
 abstract class FuexTracker {
   static _ObxState? _current;
 

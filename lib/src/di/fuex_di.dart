@@ -1,14 +1,14 @@
 /// Fuex Dependency Injection Container
 ///
 /// Context-less DI powered by the [FuexStore] global registry.
-/// Supports optional [tag] for multiple instances of the same type.
+/// Supports an optional tag for multiple instances of the same type.
 library fuex.di;
 
 import '../core/fuex_store.dart';
 import '../router/fuex_router.dart';
 
 /// Internal disposable interface. Implement this to receive dispose callbacks
-/// from the [FuexScopeManager].
+/// when the active route pops and route-scoped registrations are cleared.
 abstract class FuexDisposable {
   void onDispose();
 }
@@ -72,7 +72,7 @@ class FuexDI {
   bool isRegistered<T>({String? tag}) =>
       FuexStore.instance.has(_key<T>(tag));
 
-  /// Delete a specific registration. Calls [onDispose] if it implements [FuexDisposable].
+  /// Delete a specific registration. Disposes instances that implement [FuexDisposable].
   void delete<T>({String? tag}) {
     final key = _key<T>(tag);
     final value = FuexStore.instance.get<dynamic>(key);

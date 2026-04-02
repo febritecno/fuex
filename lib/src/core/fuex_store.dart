@@ -16,19 +16,6 @@ class FuexStore {
     _routeDependencies.putIfAbsent(routeId, () => {}).add(key);
   }
 
-  void clearRouteScope(String routeId) {
-    final keys = _routeDependencies.remove(routeId);
-    if (keys != null) {
-      for (final key in keys) {
-        final val = get<dynamic>(key);
-        // Using dynamic here so that FuexDI or the store handles it.
-        // Wait, FuexStore shouldn't know about FuexDisposable, it's just raw data.
-        // But since this is meta-framework internal, we can just delete it.
-        // Actually, let's expose get/delete and let FuexDI do the cleaning.
-      }
-    }
-  }
-
   Set<String>? takeRouteScope(String routeId) {
     return _routeDependencies.remove(routeId);
   }
