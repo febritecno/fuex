@@ -180,7 +180,7 @@ class FuexRouteInformationParser extends RouteInformationParser<String> {
 // _FuexPage — MaterialPage wrapper
 // ─────────────────────────────────────────────
 
-class _FuexPage extends MaterialPage {
+class _FuexPage extends MaterialPage<void> {
   final String routeId;
   _FuexPage({required Widget child, required String name, required this.routeId})
       : super(child: child, name: name, key: ValueKey(routeId));

@@ -29,6 +29,32 @@ dependencies:
 import 'package:fuex/fuex.dart';
 ```
 
+### Install Fuex CLI
+
+Global install (from this repo):
+
+```bash
+dart pub global activate -s path fuex_cli
+```
+
+Verify:
+
+```bash
+fuex --help
+```
+
+If `fuex` is not found, add Dart pub-cache binaries to your `PATH`:
+
+```bash
+export PATH="$PATH:$HOME/.pub-cache/bin"
+```
+
+Generate new project:
+
+```bash
+fuex init
+```
+
 ---
 
 ## Quick Start
@@ -169,7 +195,7 @@ useMutation<void, LoginRequest>(
 ### 📋 useForm + FuexSchema — Form Validation
 
 ```dart
-class LoginRequest extends FuexSchema {
+class LoginRequest extends FuexSchema { 
   final String email, password;
   const LoginRequest({required this.email, required this.password});
 
@@ -291,6 +317,9 @@ FuexRouteEntry(
 ### Scaffold Commands
 
 ```bash
+# Scaffold a Fuex-ready boilerplate in the current Flutter project
+fuex init
+
 # Scaffold a page (page.dart + controller.dart + binding.dart)
 fuex page dashboard
 

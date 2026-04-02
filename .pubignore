@@ -1,0 +1,13 @@
+# NOTE: Do not list fuex_cli/ here. Parent .pubignore patterns apply when publishing
+# from fuex_cli/ too, which would hide pubspec/LICENSE/bin and break pub publish.
+# When publishing the root `fuex` package, omit fuex_cli from the tarball via another
+# workflow (e.g. temporary .pubignore entry, or publish from a clean export).
+
+# IDE / tooling
+*.iml
+.idea/
+.vscode/
+
+# Build artifacts
+build/
+
