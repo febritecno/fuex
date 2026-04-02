@@ -23,9 +23,9 @@ class SchemaCommand extends Command<void> {
       targetDir.createSync(recursive: true);
     }
 
-    final file = File(p.join(targetDir.path, '\$fileName.json'));
+    final file = File(p.join(targetDir.path, '$fileName.json'));
     if (file.existsSync()) {
-      stdout.writeln('Error: \$fileName.json already exists.');
+      stdout.writeln('Error: $fileName.json already exists.');
       exit(1);
     }
 
@@ -46,7 +46,7 @@ class SchemaCommand extends Command<void> {
 }
 ''');
 
-    stdout.writeln('✅ Schema scaffold "\$fileName.json" generated at lib/data/schemas/\$fileName.json');
+    stdout.writeln('✅ Schema scaffold "$fileName.json" generated at lib/data/schemas/$fileName.json');
     stdout.writeln('💡 Run `fuex generate` (or let `fuex watch` run) to compile this JSON into a Dart model!');
   }
 }

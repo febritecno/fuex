@@ -24,9 +24,9 @@ class WidgetCommand extends Command<void> {
       targetDir.createSync(recursive: true);
     }
 
-    final file = File(p.join(targetDir.path, '\$fileName.dart'));
+    final file = File(p.join(targetDir.path, '$fileName.dart'));
     if (file.existsSync()) {
-      stdout.writeln('Error: \$fileName.dart already exists.');
+      stdout.writeln('Error: $fileName.dart already exists.');
       exit(1);
     }
 
@@ -44,7 +44,7 @@ class $className extends StatelessWidget {
 }
 ''');
 
-    stdout.writeln('✅ Widget scaffold "\$className" generated at lib/core/widgets/\$fileName.dart');
+    stdout.writeln('✅ Widget scaffold "$className" generated at lib/core/widgets/$fileName.dart');
   }
 
   String _toPascalCase(String text) {
